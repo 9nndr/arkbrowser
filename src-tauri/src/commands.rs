@@ -21,6 +21,12 @@ pub struct TitleMsg {
 }
 
 #[derive(Clone, Serialize)]
+pub struct NavMsg {
+    pub label: String,
+    pub url: String,
+}
+
+#[derive(Clone, Serialize)]
 pub struct NewWindowMsg {
     pub url: String,
 }
@@ -277,6 +283,8 @@ pub fn tab_webview_open(
 
     let load_label = label.clone();
     let load_app = app.clone();
+    let nav_label = label.clone();
+    let nav_app = app.clone();
     let new_app = app.clone();
     let dl_app = app.clone();
 
@@ -293,6 +301,17 @@ pub fn tab_webview_open(
                     },
                 );
             }
+        })
+        .on_navigation(move |url| {
+            let _ = nav_app.emit_to(
+                "main",
+                "ark://tab-nav",
+                NavMsg {
+                    label: nav_label.clone(),
+                    url: url.to_string(),
+                },
+            );
+            true
         })
         .on_new_window(move |url, _features| {
             let _ = new_app.emit_to(

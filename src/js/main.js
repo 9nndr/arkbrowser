@@ -818,6 +818,24 @@ async function wireNativeEvents() {
     }
   });
 
+  await onEvent("ark://tab-nav", async (p) => {
+    const tab = state.tabs.find((x) => x.label === p.label);
+    if (!tab || !p.url) return;
+    tab.url = p.url;
+    tab.title = titleFor(p.url);
+    tab.loading = true;
+    $("loadbar").classList.add("active");
+    if (tab.lastRecorded !== p.url) {
+      tab.lastRecorded = p.url;
+      await historyAdd(p.url, tab.title);
+    }
+    renderTabs();
+    if (tab.id === state.activeId) {
+      const omni = $("omnibox-input");
+      if (document.activeElement !== omni) omni.value = p.url;
+    }
+  });
+
   await onEvent("ark://new-window", (p) => {
     if (p.url) createTab(p.url);
   });
