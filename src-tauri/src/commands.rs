@@ -467,7 +467,8 @@ pub fn win_minimize(app: AppHandle) {
 #[tauri::command]
 pub fn win_toggle_maximize(app: AppHandle) {
     if let Some(w) = app.get_window("main") {
-        let _ = w.toggle_maximize();
+        let maximized = w.is_maximized().unwrap_or(false);
+        let _ = if maximized { w.unmaximize() } else { w.maximize() };
     }
 }
 
