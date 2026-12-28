@@ -1,0 +1,15 @@
+{
+  "name": "arkbrowser",
+  "version": "0.4.0",
+  "private": true,
+  "description": "ArkBrowser - a fast, lightweight Windows desktop browser (Tauri v2 + WebView2 + SQLite)",
+  "scripts": {
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "tauri": "tauri",
+    "preview": "python3 -m http.server 5173 --directory src"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.0.0"
+  }
+}

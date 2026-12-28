@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ArkBrowser</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app" class="app layout-horizontal">
+    <!-- ============ Titlebar / tabs ============ -->
+    <header class="titlebar" data-tauri-drag-region>
+      <div class="win-controls" dir="ltr">
+        <button id="btn-win-min" class="win-btn" title="Minimize" aria-label="Minimize">
+          <svg viewBox="0 0 10 10"><path d="M2 5h6" /></svg>
+        </button>
+        <button id="btn-win-max" class="win-btn" title="Maximize" aria-label="Maximize">
+          <svg viewBox="0 0 10 10"><rect x="2" y="2" width="6" height="6" rx="1" /></svg>
+        </button>
+        <button id="btn-win-close" class="win-btn win-close" title="Close" aria-label="Close">
+          <svg viewBox="0 0 10 10"><path d="M2.5 2.5l5 5M7.5 2.5l-5 5" /></svg>
+        </button>
+      </div>
+
+      <div class="tabstrip-wrap" data-tauri-drag-region>
+        <div id="tabs-horizontal" class="tab-strip" role="tablist" aria-label="Tabs"></div>
+        <button id="btn-new-tab" class="tab-add" title="New tab (Ctrl+T)" aria-label="New tab">
+          <svg viewBox="0 0 16 16"><path d="M8 3.5v9M3.5 8h9" /></svg>
+        </button>
+      </div>
+
+      <div class="titlebar-actions">
+        <button id="btn-toggle-sidebar" class="icon-btn" title="Vertical tabs (Ctrl+Shift+B)" aria-label="Vertical tabs">
+          <svg viewBox="0 0 20 20"><rect x="3" y="4" width="14" height="12" rx="2.5" /><path d="M8 4v12" /></svg>
+        </button>
+        <button id="btn-cmd-palette" class="icon-btn" title="Command palette (Ctrl+K)" aria-label="Command palette">
+          <svg viewBox="0 0 20 20"><circle cx="9" cy="9" r="5" /><path d="M13 13l3.5 3.5" /></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ============ Toolbar ============ -->
+    <nav class="toolbar">
+      <div class="brand" title="ArkBrowser">
+        <img src="assets/icon.svg" alt="ArkBrowser" width="22" height="22" />
+      </div>
+
+      <div class="nav-group">
+        <button id="btn-back" class="icon-btn" title="Back (Alt+Left)" aria-label="Back">
+          <svg viewBox="0 0 20 20"><path d="M12.5 4.5 6 11l6.5 6.5" /></svg>
+        </button>
+        <button id="btn-forward" class="icon-btn" title="Forward (Alt+Right)" aria-label="Forward">
+          <svg viewBox="0 0 20 20"><path d="M7.5 4.5 14 11l-6.5 6.5" /></svg>
+        </button>
+        <button id="btn-reload" class="icon-btn" title="Reload (Ctrl+R)" aria-label="Reload">
+          <svg viewBox="0 0 20 20"><path d="M16 8.5A6.2 6.2 0 1 0 16.2 12" /><path d="M16 4v4.6h-4.6" /></svg>
+        </button>
+        <button id="btn-home" class="icon-btn" title="Home" aria-label="Home">
+          <svg viewBox="0 0 20 20"><path d="M4 9.6 10 4l6 5.6V16H4z" /></svg>
+        </button>
+      </div>
+
+      <form id="omnibox-form" class="omnibox" autocomplete="off">
+        <span id="security-icon" class="omnibox-icon" title="Secure">
+          <svg viewBox="0 0 20 20"><rect x="5" y="9" width="10" height="7" rx="2" /><path d="M7.5 9V7a2.5 2.5 0 0 1 5 0v2" /></svg>
+        </span>
+        <input id="omnibox-input" type="text" spellcheck="false" autocomplete="off" />
+        <span id="zoom-badge" class="zoom-badge hidden">100%</span>
+        <button id="btn-bookmark" type="button" class="icon-btn star" title="Bookmark (Ctrl+D)" aria-label="Bookmark">
+          <svg viewBox="0 0 20 20"><path d="M10 3.5l2 4.1 4.5.6-3.3 3.2.8 4.5L10 13.8 6 15.9l.8-4.5L3.5 8.2 8 7.6z" /></svg>
+        </button>
+        <button id="btn-shield" type="button" class="icon-btn" title="Privacy" aria-label="Privacy">
+          <svg viewBox="0 0 20 20"><path d="M10 2.8 4.5 5v4.8c0 3.4 2.3 5.9 5.5 7.4 3.2-1.5 5.5-4 5.5-7.4V5z" /></svg>
+        </button>
+      </form>
+
+      <div class="tool-group">
+        <button id="btn-bookmarks-bar" class="icon-btn" title="Bookmarks bar (Ctrl+Shift+D)" aria-label="Bookmarks bar">
+          <svg viewBox="0 0 20 20"><path d="M6 3.5h8v13l-4-2.8-4 2.8z" /></svg>
+        </button>
+        <button id="btn-history" class="icon-btn" title="History (Ctrl+H)" aria-label="History">
+          <svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.2" /><path d="M10 6.4V10l2.6 1.7" /></svg>
+        </button>
+        <button id="btn-downloads" class="icon-btn" title="Downloads (Ctrl+J)" aria-label="Downloads">
+          <svg viewBox="0 0 20 20"><path d="M10 3.5v8.2M6.4 8.4 10 12l3.6-3.6M4.5 16.2h11" /></svg>
+        </button>
+        <button id="btn-settings" class="icon-btn" title="Settings" aria-label="Settings">
+          <svg viewBox="0 0 20 20"><path d="M3.5 6.5h13M3.5 13.5h13" /><circle cx="7.5" cy="6.5" r="1.8" /><circle cx="12.5" cy="13.5" r="1.8" /></svg>
+        </button>
+      </div>
+    </nav>
+
+    <div id="loadbar" class="loadbar"></div>
+
+    <!-- ============ Find bar ============ -->
+    <div id="find-bar" class="find-bar hidden">
+      <input id="find-input" type="text" autocomplete="off" />
+      <span id="find-count" class="find-count">0/0</span>
+      <button id="find-close" class="icon-btn" aria-label="Close">
+        <svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8" /></svg>
+      </button>
+    </div>
+
+    <!-- ============ Bookmarks bar ============ -->
+    <div id="bookmarks-bar" class="bookmarks-bar"></div>
+
+    <!-- ============ Workspace ============ -->
+    <div class="workspace">
+      <aside id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+          <span data-i18n="tabs">Tabs</span>
+          <button id="btn-new-tab-side" class="icon-btn" aria-label="New tab">
+            <svg viewBox="0 0 16 16"><path d="M8 3.5v9M3.5 8h9" /></svg>
+          </button>
+        </div>
+        <div id="tabs-vertical" class="tab-list-vertical" role="tablist"></div>
+        <div class="sidebar-footer">
+          <button class="side-link" data-page="ark://bookmarks"><span class="sl-ico">★</span><span data-i18n="bookmarks">Bookmarks</span></button>
+          <button class="side-link" data-page="ark://history"><span class="sl-ico">🕘</span><span data-i18n="history">History</span></button>
+          <button class="side-link" data-page="ark://downloads"><span class="sl-ico">⤓</span><span data-i18n="downloads">Downloads</span></button>
+          <button class="side-link" data-page="ark://privacy"><span class="sl-ico">🛡</span><span data-i18n="privacy">Privacy</span></button>
+          <button class="side-link" data-page="ark://settings"><span class="sl-ico">⚙</span><span data-i18n="settings">Settings</span></button>
+        </div>
+      </aside>
+
+      <main id="viewport" class="viewport">
+        <div id="internal-page" class="internal-page"></div>
+        <iframe id="web-frame" class="web-frame hidden" referrerpolicy="no-referrer"></iframe>
+        <div id="frame-notice" class="frame-notice hidden">
+          <p id="frame-notice-text"></p>
+          <a id="frame-open-external" class="btn" target="_blank" rel="noopener noreferrer">↗</a>
+        </div>
+      </main>
+    </div>
+
+    <!-- ============ Command palette ============ -->
+    <div id="palette-backdrop" class="modal-backdrop hidden">
+      <div class="palette">
+        <div class="palette-head">
+          <svg class="palette-ico" viewBox="0 0 20 20"><circle cx="9" cy="9" r="5" /><path d="M13 13l3.5 3.5" /></svg>
+          <input id="palette-input" type="text" autocomplete="off" />
+        </div>
+        <div id="palette-results" class="palette-results"></div>
+      </div>
+    </div>
+
+    <!-- ============ Privacy popover ============ -->
+    <div id="privacy-pop" class="popover hidden">
+      <div class="popover-title" data-i18n="privacy">Privacy</div>
+      <button class="popover-item" data-priv="site"><span>🧹</span><span data-i18n="clearSiteData">Clear cookies &amp; cache</span></button>
+      <button class="popover-item" data-priv="history"><span>🕘</span><span data-i18n="clearHistory">Clear history</span></button>
+      <button class="popover-item" data-priv="all"><span>🛡</span><span data-i18n="clearAllData">Clear all browsing data</span></button>
+    </div>
+
+    <div id="toast-root" class="toast-root"></div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
